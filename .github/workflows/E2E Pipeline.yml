@@ -34,7 +34,7 @@ jobs:
           maven-version: 3.9.9
 
       - name: Run E2E Tests
-        run: mvn test -Dtest="${Run_Test}" -Dwebdriver.chrome.driver=chromedriver -Dwebdriver.chrome.headless=true clean test
+        run: mvn clean test -Dtest="${Run_Test}" -Dwebdriver.chrome.driver=chromedriver -Dwebdriver.chrome.headless=true
 
       - name: Upload Test Results
         uses: actions/upload-artifact@v7
