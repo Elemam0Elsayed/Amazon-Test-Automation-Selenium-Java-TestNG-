@@ -10,13 +10,14 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+import drivers.WebDriverFactory;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
 
-public class Cart extends locators.Cart_locators {
+public class TestCart extends locators.Cart_locators {
 
     // ─── URLs ────────────────────────────────────────────────────────────────
     private static final String CART_URL = "https://www.amazon.eg/-/en/gp/cart/view.html?ref_=nav_cart";
@@ -35,11 +36,10 @@ public class Cart extends locators.Cart_locators {
 
     @BeforeClass
     public void setUp() {
-        driver = new EdgeDriver();
+        driver = WebDriverFactory.initDriver();
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         valid_login_page();
-
     }
 
     public void valid_login_page() {
@@ -327,11 +327,9 @@ public class Cart extends locators.Cart_locators {
 
     }
 
-    @AfterClass
+    @AfterClass(alwaysRun = true)
     public void closeBrowser() {
-        if (driver != null) {
-            driver.quit();
-        }
+        WebDriverFactory.quitDriver();
     }
 }
 

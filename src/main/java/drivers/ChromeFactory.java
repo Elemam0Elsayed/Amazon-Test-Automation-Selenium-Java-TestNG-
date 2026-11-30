@@ -11,7 +11,9 @@ public class ChromeFactory extends AbstractDriver {
     public WebDriver createDriver() {
 
         ChromeOptions options = new ChromeOptions();
-
+        if (Boolean.getBoolean("headless")) {
+            options.addArguments("--headless=new", "--window-size=1920,1080");
+        }
         return new ChromeDriver(options);
     }
 }

@@ -3,7 +3,7 @@
 <suite name="Test Suite">
     <test name="Test Case">
       <classes >
-          <class name="feature.Reg"></class>
+          <class name="feature.TestReg"></class>
           <class name="feature.TestLogin"></class>
 
           
