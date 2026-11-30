@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 env:
-  Run_Test: %regex[.*Test.*],feature.**.**,feature.**
+  Run_Test: "%regex[.*Test.*],feature.**.**,feature.**"
 
 jobs:
   Chrome_Linux_Test:
