@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Test Suite">
+    <test name="Test Case">
+      <classes >
+          <class name="feature.Reg"></class>
+          <class name="feature.TestLogin"></class>
+
+          
+      </classes>
+    </test>
+</suite>
