@@ -45,10 +45,21 @@ jobs:
       - name: Run E2E Tests on Edge
         run: mvn clean test -Dtest="${{ env.Run_Test }}" -Dbrowser=edge -Dheadless=true
 
-      - name: Upload Test Results
+      - name: Find Generated Reports
+        if: always()
+        run: |
+          echo "Searching for reports..."
+          find . -type f \( -name "*.html" -o -name "*.xml" \)
+
+      - name: Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: edge-test-results
-          path: test-output/report-single/*.html
+          name: test-reports
+          path: |
+            target/surefire-reports/
+            test-output/
+            target/site/
+            allure-results/
+            target/allure-results/
           if-no-files-found: warn

@@ -1,4 +1,3 @@
-
 package drivers;
 
 import org.openqa.selenium.WebDriver;
@@ -11,9 +10,17 @@ public class EdgeFactory extends AbstractDriver {
     public WebDriver createDriver() {
 
         EdgeOptions options = new EdgeOptions();
+
         if (Boolean.getBoolean("headless")) {
-            options.addArguments("--headless=new", "--window-size=1920,1080");
+            options.addArguments(
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-gpu",
+                    "--window-size=1920,1080"
+            );
         }
+
         return new EdgeDriver(options);
     }
 }
