@@ -1,44 +1,57 @@
+
 name: E2E Regression
 
 on:
   push:
     branches:
       - master
+
   pull_request:
     branches:
       - master
+
   schedule:
-    - cron: '00 21 * * *' # Runs every Sunday at midnight
+    - cron: '0 22 * * 0' # Every Sunday at 12 AM Egypt time
+
   workflow_dispatch:
 
 env:
-  Run_Test: "%regex[.*Test.*],feature.**.**,feature.**"
+  Run_Test: "%regex[.*Test.*]"
 
 jobs:
-  Chrome_Linux_Test:
+  Edge_Linux_Test:
     runs-on: ubuntu-latest
+
     permissions:
-     checks: write
+      contents: read
+      checks: write
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
-             distribution: temurin
-             java-version: '21'
+          distribution: temurin
+          java-version: '21'
+          cache: maven
 
       - name: Set up Maven
         uses: stCarolas/setup-maven@v5
         with:
           maven-version: 3.9.9
 
-      - name: Run E2E Tests
-        continue-on-error: true
-        run: mvn clean test -Dtest="${Run_Test}" -Dwebdriver.chrome.driver=chromedriver -Dwebdriver.chrome.headless=true
+      - name: Run E2E Tests on Edge
+        run: >
+          mvn clean test
+          -Dtest="${Run_Test}"
+          -Dbrowser=edge
 
       - name: Upload Test Results
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-results
-          path: "test-output/report-single/*.html"
+          name: edge-test-results
+          path: test-output/report-single/*.html
+          if-no-files-found: warn
